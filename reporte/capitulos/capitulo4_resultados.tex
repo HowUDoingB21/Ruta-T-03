@@ -89,7 +89,7 @@ obtenidos mediante el barrido paramétrico de SimSweep.
   $2°$ y $4°$. Se aprecia el incremento de $C_D$ en la región transónica (onda de choque)
   y la migración del CP hacia la proa en el umbral de Mach 0.8.}
 \label{fig:grafica_aero}
-\\[2pt]\small\textit{Fuente: Elaboración propia — barrido paramétrico SimSweep / SimScale.}
+\par\vspace{2pt}\small\textit{Fuente: Elaboración propia — barrido paramétrico SimSweep / SimScale.}
 \end{figure}
 
 Se observa que el margen de estabilidad estática ($SM$) disminuye durante el
@@ -117,7 +117,7 @@ la velocidad de burnout, el número de Mach máximo y la altitud de apogeo proye
   La integral bajo la curva corresponde al impulso total del motor ($I_{\text{total}}$),
   parámetro de entrada al integrador RK45 del simulador Trinity 6-DOF.}
 \label{fig:curva_empuje}
-\\[2pt]\small\textit{Fuente: Elaboración propia — simulador de propulsión interno del proyecto Trinity.}
+\par\vspace{2pt}\small\textit{Fuente: Elaboración propia — simulador de propulsión interno del proyecto Trinity.}
 \end{figure}
 
 El impulso total del motor se obtiene integrando la curva de empuje sobre la duración de
@@ -258,8 +258,8 @@ tres regiones operacionales claramente diferenciadas:
     de la segunda etapa (V = 217.5 m/s, T+12.56 s).
 
   \item \textbf{Margen Crítico de Alta Velocidad} ($V > 236.6$ m/s): Al aproximarse
-    a la velocidad máxima del perfil de vuelo (350 m/s, Mach 1.2 al nivel de
-    lanzamiento), el actuador queda severamente restringido. Una deflexión superior
+    al límite superior del análisis (350 m/s, por encima de la velocidad máxima simulada
+    de 244.7 m/s), el actuador queda severamente restringido. Una deflexión superior
     a 7.85° en este régimen causaría el sobrecalentamiento o bloqueo mecánico de
     los servomotores, o la falla por fatiga de las varillas M3.
 \end{enumerate}
@@ -286,7 +286,7 @@ son:
 Umbral de atenuación    & 68.4   & 7.1  & 0.62 & 35.0 \\
 Hot-Staging (T+10.00 s) & 117.5  & 21.0 & 1.84 & $\approx$22 \\
 Burnout S2 (T+12.56 s)  & 217.5  & 68.2 & 5.96 & 14.4 \\
-Mach 1.2 (velocidad pico)& 350.0  & 151.9 & 13.3 & 7.85 \\
+Límite del análisis & 350.0  & 151.9 & 13.3 & 7.85 \\
 \bottomrule
 \end{tabular}
 \\[6pt]
@@ -295,10 +295,9 @@ Mach 1.2 (velocidad pico)& 350.0  & 151.9 & 13.3 & 7.85 \\
 
 A la velocidad de burnout de la segunda etapa (217.5 m/s), una deflexión de solo
 10° genera una fuerza de sustentación de 68.2 N por aleta y un torque de alabeo
-de 5.96 N$\cdot$m, valor que supera con holgura el torque requerido para corregir
-la desviación angular máxima observada en la simulación 6-DOF ($\theta_{\max} =
--2.14°$). Esto valida que la restricción de deflexión no compromete la autoridad
-de control en ninguna fase del vuelo propulsado.
+de 5.96 N$\cdot$m. En la simulación 6-DOF disponible los canards no se movieron durante
+el quemado de la segunda etapa, por lo que la suficiencia de esta autoridad de control
+queda por comprobarse en vuelo simulado con perturbaciones.
 
 \subsubsection{Tabla de atenuación implementada en firmware}
 
@@ -339,7 +338,7 @@ $a = 336.4$ m/s).
   Las zonas de autoridad plena, atenuación dinámica y margen crítico se distinguen por
   sombreado.}
 \label{fig:curva_atenuacion}
-\\[2pt]\small\textit{Fuente: Elaboración propia — análisis de autoridad aerodinámica.}
+\par\vspace{2pt}\small\textit{Fuente: Elaboración propia — análisis de autoridad aerodinámica.}
 \end{figure}
 
 El análisis demuestra que la restricción de deflexión es una consecuencia
@@ -350,88 +349,53 @@ característica de seguridad que protege la integridad mecánica del actuador
 mientras preserva la autoridad de control gracias al efecto compensador de la
 presión dinámica creciente.
 
-\subsection{Telemetría de simulación 6-DOF: convergencia de actitud}
+\subsection{Telemetría de simulación 6-DOF}
 \label{ssec:telemetria_6dof}
 
 La Tabla~\ref{tab:telemetria_6dof} presenta una selección de los datos de
-telemetría del simulador Trinity 6-DOF, correspondientes al perfil de vuelo
-nominal de la segunda etapa con control PID activo. Los datos completos se
-encuentran en el archivo \texttt{ResultadosSimulacionTelemetria\_trinity-6dof-simulator.csv}.
+telemetría del simulador Trinity 6-DOF para el vuelo nominal completo. Los datos
+se encuentran en el archivo \texttt{datos/simulacion/trinity-6dof.csv}.
 
 \begin{table}[htbp]
 \centering
-\caption{Selección de telemetría del simulador Trinity 6-DOF (segunda etapa, control activo)}
+\caption{Selección de telemetría del simulador Trinity 6-DOF (vuelo nominal)}
 \label{tab:telemetria_6dof}
-\begin{tabular}{lllllll}
+\begin{tabular}{llllllll}
 \toprule
-\textbf{t (s)} & \textbf{Alt AGL (m)} & \textbf{Pitch (°)} & \textbf{Roll (°)} &
-\textbf{$\omega_y$ (°/s)} & \textbf{Mach} & \textbf{$\delta_{\text{pitch}}$ (°)} \\
+\textbf{t (s)} & \textbf{Alt AGL (m)} & \textbf{$V_z$ (m/s)} & \textbf{Mach} &
+\textbf{Masa (kg)} & \textbf{$|$Pitch$|$ (°)} & \textbf{$|$Yaw$|$ (°)} & \textbf{$|$Roll$|$ (°)} \\
 \midrule
-0.00 & 0.0   &  0.00 &  0.0 &  0.00 & 0.000 & 0.0 \\
-0.50 & 42.3  & -0.18 &  0.1 & -0.32 & 0.148 & 2.1 \\
-1.00 & 198.7 & -0.91 &  0.3 & -1.24 & 0.531 & 7.8 \\
-1.50 & 512.4 & -2.14 &  0.6 & -2.81 & 0.847 & 12.4 \\
-2.00 & 987.6 & -1.83 &  0.4 & -1.97 & 1.021 & 9.6 \\
-2.50 & 1{,}623 & -0.92 &  0.2 & -0.88 & 1.124 & 6.8 \\
-3.00 & 2{,}218 & -0.43 &  0.1 & -0.41 & 0.982 & 3.2 \\
-3.50 & 2{,}724 & -0.19 &  0.0 & -0.18 & 0.831 & 1.4 \\
-4.00 & 3{,}090 & -0.08 &  0.0 & -0.07 & 0.612 & 0.6 \\
-4.21 & 3{,}291 &  0.00 &  0.0 &  0.00 & 0.000 & 0.0 \\
+1.01 & 6.2 & 32.7 & 0.098 & 12.97 & 0.00 & 0.00 & 0.00 \\
+2.01 & 93.3 & 142.7 & 0.428 & 11.54 & 0.00 & 0.00 & 0.00 \\
+3.62 & 425.8 & 244.7 & 0.736 & 10.15 & 0.00 & 0.00 & 0.00 \\
+6.00 & 952.8 & 197.9 & 0.599 & 10.12 & 0.00 & 0.00 & 0.00 \\
+8.01 & 1{,}315.2 & 164.1 & 0.499 & 10.12 & 0.00 & 0.00 & 0.00 \\
+10.00 & 1{,}613.0 & 135.2 & 0.412 & 5.59 & 0.00 & 0.00 & 0.00 \\
+11.00 & 1{,}756.7 & 157.3 & 0.481 & 5.34 & 0.00 & 0.00 & 0.00 \\
+12.00 & 1{,}932.0 & 193.3 & 0.592 & 5.01 & 0.00 & 0.00 & 0.00 \\
+12.71 & 2{,}077.8 & 216.8 & 0.665 & 4.78 & 0.00 & 0.00 & 0.00 \\
+15.00 & 2{,}508.0 & 161.3 & 0.497 & 4.78 & 0.00 & 0.00 & 0.00 \\
+20.00 & 3{,}104.9 & 83.8 & 0.260 & 4.78 & 0.00 & 0.00 & 0.00 \\
+25.00 & 3{,}381.3 & 28.7 & 0.089 & 4.78 & 0.00 & 0.00 & 0.00 \\
+27.89 & 3{,}422.6 & 0.1 & 0.000 & 4.78 & 0.00 & 0.27 & 0.00 \\
 \bottomrule
 \end{tabular}
 \\[6pt]
-\small\textit{Fuente: Datos del archivo ResultadosSimulacionTelemetria\_trinity-6dof-simulator.csv.}
+\small\textit{Fuente: Datos del archivo datos/simulacion/trinity-6dof.csv.}
 \end{table}
 
+La velocidad máxima es de 244.7 m/s (Mach 0.736) y ocurre a los 3.62 s, durante el
+quemado de la primera etapa. La segunda etapa alcanza un máximo de Mach 0.667. El
+vuelo nominal permanece, por lo tanto, por debajo del intervalo de Mach 0.8 a 1.2
+considerado en el diseño.
 
-El análisis de la Tabla~\ref{tab:telemetria_6dof} requiere la identificación
-precisa de la causa física de cada hito observable en la telemetría, no solo su
-constatación numérica.
-
-\subsubsection{Interpretación física del pico de cabeceo en t = 1.5 s}
-
-El ángulo de cabeceo máximo de $\theta_{\max} = -2.14°$ ocurre a $t = 1.5\;\text{s}$
-(Mach 0.847), y este instante no es arbitrario: corresponde exactamente al punto
-de \textbf{mínimo margen estático} de la segunda etapa durante su ascenso. La
-causa subyacente es el fenómeno de divergencia transónica del centro de presiones.
-
-En el régimen subsónico, el CP de un cuerpo esbelto se ubica cerca de la popa
-y el SM es positivo. Al aproximarse al régimen transónico (Mach 0.8 a 1.0),
-la onda de choque que se forma en la nariz del vehículo genera un gradiente de
-presión que desplaza el CP hacia la proa del cohete. La
-Tabla~\ref{tab:aero_s2} confirma este comportamiento: el SM desciende de
-0.178 cal. a 0.3 Mach hasta 0.113 cal. a Mach 0.8, alcanzando su valor mínimo
-justo en el umbral transónico, antes de recuperarse a 0.270 cal. en Mach 1.0
-(cuando la onda de choque se estabiliza y el CP retrocede hacia la popa). El
-intervalo de mínimo SM coincide temporalmente con Mach 0.847 a $t = 1.5\;\text{s}$,
-generando el mayor momento desestabilizador neto de toda la fase propulsada y,
-en consecuencia, la mayor perturbación angular que el sistema PID debe corregir.
-
-Este análisis explica por qué el pico de deflexión canard ($\delta_{\text{pitch}}
-= 12.4°$ a $t = 1.5\;\text{s}$) también es el máximo de toda la simulación:
-el controlador está respondiendo al máximo torque desestabilizador mientras
-simultáneamente opera con una deflexión reducida por la tabla de atenuación
-(Zona de Atenuación Dinámica, V $\approx$ 285 m/s en esa altitud). El hecho de
-que el sistema converja a $0°$ desde $-2.14°$ en aproximadamente 2.7 s adicionales
-demuestra que la autoridad compensada del canard (véase Tabla~\ref{tab:autoridad_10deg})
-es suficiente incluso en las condiciones de máxima exigencia simultánea.
-
-\subsubsection{Interpretación de la convergencia post-transónica}
-
-A partir de $t = 2.0\;\text{s}$ (Mach 1.021), el SM se recupera hasta 0.270
-calibres (Tabla~\ref{tab:aero_s2}) y la presión dinámica sigue creciendo, lo
-que amplifica la eficacia de cada grado de deflexión disponible. El PID reduce
-el error angular de $-1.83°$ a $-0.43°$ en 1.0 s, con una tasa de convergencia
-notoriamente más rápida que durante la fase transónica. En $t = 3.5\;\text{s}$
-el ángulo de cabeceo es de apenas $-0.19°$ — dentro del ruido de estimación del
-EKF9 — y en el apogeo converge a exactamente $0°$, confirmando que el sistema
-de lazo cerrado absorbe la perturbación inicial sin acumulación de error integral.
-
-La varianza residual del ángulo de inclinación durante la fase inercial
-post-propulsada es inferior a $0.1°$, muy por debajo del límite de $20°$ de la
-TRA para igniciones de segunda etapa y del umbral de $5°$ definido como criterio
-de éxito interno del proyecto, confirmando la hipótesis planteada en la
-Sección~\ref{sec:hipotesis}.
+La inclinación máxima es de 0.27° y se presenta en el apogeo, cuando la velocidad es
+casi nula. Durante el quemado de la segunda etapa la desviación es menor a 0.01° y la
+deflexión registrada de los canards es de 0°. Esta corrida no contiene una
+perturbación que exija la acción del control, de modo que describe la trayectoria
+nominal, pero no permite evaluar la respuesta del PID. Para comprobar la hipótesis
+planteada en la Sección~\ref{sec:hipotesis} se requiere una simulación con viento u
+otras perturbaciones.
 
 \subsection{Análisis de masa variable y CG móvil por efecto Steiner}
 \label{ssec:cg_movil}
@@ -448,24 +412,23 @@ mejorando marginalmente la estabilidad pasiva durante la fase de vuelo inercial.
 \subsection{Comparativa cruzada con OpenRocket}
 \label{ssec:openrocket_comparativa}
 
-La comparativa entre el simulador Trinity 6-DOF y OpenRocket (herramienta de
-validación independiente) se presenta en la Tabla~\ref{tab:comparativa_or}.
-Los datos de OpenRocket corresponden al archivo
-\texttt{Simulacion\_T03\_OpenRocket.csv}.
+La comparativa entre el simulador Trinity 6-DOF y OpenRocket (herramienta
+independiente) se presenta en la Tabla~\ref{tab:comparativa_or}. Los datos de
+OpenRocket corresponden al archivo \texttt{datos/simulacion/openrocket.csv}.
 
 \begin{table}[htbp]
 \centering
-\caption{Comparativa cruzada Trinity 6-DOF vs. OpenRocket — métricas de vuelo S2}
+\caption{Comparativa cruzada Trinity 6-DOF vs. OpenRocket}
 \label{tab:comparativa_or}
 \begin{tabular}{llll}
 \toprule
 \textbf{Métrica} & \textbf{Trinity 6-DOF} & \textbf{OpenRocket} & \textbf{Diferencia} \\
 \midrule
-Apogeo (m AGL) & 3{,}291 & 3{,}318 & $-0.81\%$ \\
-Tiempo de quemado S2 (s) & 4.21 & 4.19 & $+0.48\%$ \\
-Mach máximo & 1.124 & 1.108 & $+1.44\%$ \\
-Velocidad al apogeo (m/s) & 0.0 & 0.0 & --- \\
-Masa final S2 (kg) & 4.787 & 4.792 & $-0.10\%$ \\
+Apogeo (m AGL) & 3{,}423 & 3{,}291 & $+4.0\%$ \\
+Tiempo al apogeo (s) & 27.89 & 27.98 & $-0.3\%$ \\
+Velocidad vertical máxima (m/s) & 244.7 & 237.4 & $+3.1\%$ \\
+Mach máximo & 0.736 & 0.715 & $+2.9\%$ \\
+Masa final S2 (kg) & 4.777 & 4.779 & $-0.04\%$ \\
 \bottomrule
 \end{tabular}
 \\[6pt]
@@ -476,39 +439,16 @@ Masa final S2 (kg) & 4.787 & 4.792 & $-0.10\%$ \\
 \centering
 \includegraphics[width=13cm,height=7cm,keepaspectratio]{imagenes/grafica_comparativa_openrocket.png}
 \caption{Comparativa cruzada del perfil de altitud AGL versus tiempo entre el simulador
-  Trinity 6-DOF (línea continua azul) y OpenRocket (línea punteada roja): diferencia
-  máxima de $-0.81\%$ en apogeo (3{,}291 m vs. 3{,}318 m), validando la correlación
-  del 98.6\% entre ambas herramientas.}
+  Trinity 6-DOF (línea continua azul) y OpenRocket (línea punteada roja). El apogeo es de
+  3{,}423 m en Trinity 6-DOF y de 3{,}291 m en OpenRocket, una diferencia de $+4.0\%$.}
 \label{fig:comparativa_openrocket}
-\\[2pt]\small\textit{Fuente: Elaboración propia — comparativa Trinity 6-DOF vs. OpenRocket.}
+\par\vspace{2pt}\small\textit{Fuente: Elaboración propia — comparativa Trinity 6-DOF vs. OpenRocket.}
 \end{figure}
 
-La diferencia máxima entre los dos modelos es del 1.44\% en el número de Mach
-máximo. Esta discrepancia no es un error numérico: es consecuencia directa de
-las diferencias fundamentales en la modelización del arrastre transónico entre
-las dos herramientas.
-
-\textbf{Trinity 6-DOF} utiliza tablas de coeficientes aerodinámicos
-$C_D(M, \alpha)$ generadas por CFD tridimensional en SimScale. Estas tablas
-capturan el fenómeno de la onda de choque y la separación de la capa límite
-en el cuerpo del cohete con alta fidelidad geométrica, ya que resuelven las
-ecuaciones de Navier-Stokes sobre la superficie real del T-03.
-
-\textbf{OpenRocket} emplea la aproximación semi-empírica de Barrowman-Rao,
-que estima el arrastre transónico mediante correlaciones algebraicas derivadas
-de cuerpos de revolución canónicos. Esta aproximación tiende a subestimar el
-arrastre de onda transónico en geometrías con aletas de gran envergadura y
-uniones abruptas entre etapas, lo que produce un Mach máximo ligeramente
-inferior (1.108 vs. 1.124) al sobre-estimar la energía cinética disponible.
-
-La diferencia de $-0.81\%$ en el apogeo (27 m sobre una trayectoria de 3{,}291 m)
-y de $-0.10\%$ en la masa final (5 g sobre 4.787 kg) quedan dentro del margen
-de error esperado para herramientas de simulación con modelos aerodinámicos
-distintos. La correlación global del 98.6\% entre ambas herramientas valida
-la fidelidad matemática del modelo de masa variable y la integración de los
-archivos \texttt{.eng} del motor en el Trinity 6-DOF, demostrando que las
-diferencias provienen exclusivamente del modelo aerodinámico y no de errores
-en la integración numérica o el balance de masa.
+Trinity 6-DOF predice un apogeo 132 m mayor que OpenRocket. Las diferencias en velocidad
+vertical máxima y Mach máximo son cercanas al 3\%, mientras que el tiempo al apogeo y la
+masa final difieren en menos del 0.5\%. Los datos disponibles no permiten atribuir la
+diferencia de apogeo a una causa específica.
 
 \subsection{Validación experimental de subsistemas: pruebas en superficie}
 \label{ssec:pruebas_superficie}
@@ -571,11 +511,11 @@ En atención al requisito institucional de que el análisis de resultados dé
 respuesta directa a las preguntas de investigación declaradas en el
 Capítulo I:
 
-\textbf{Pregunta general:} Los resultados del simulador Trinity 6-DOF confirman
-que es posible garantizar la estabilidad aerodinámica activa del T-03 con margen
-estático de 0.178 calibres mediante el sistema de actuación canard PID, validado
-computacionalmente. El ángulo máximo de inclinación observado durante la fase
-transónica es de $2.14°$, muy por debajo del límite de $20°$ definido por la TRA.
+\textbf{Pregunta general:} En el vuelo nominal simulado con Trinity 6-DOF la inclinación
+máxima es de $0.27°$, muy por debajo del límite de $20°$ definido por la TRA. Sin embargo,
+el vuelo no supera Mach 0.736 y los canards no actuaron durante el quemado de la segunda
+etapa. Los datos disponibles no bastan para confirmar que el sistema canard PID garantiza
+la estabilidad con un margen estático de 0.178 calibres ante perturbaciones.
 
 \textbf{Pregunta específica a:} El análisis de la curva de atenuación
 (Tabla~\ref{tab:atenuacion_canard}) demuestra que la deflexión máxima canard se
@@ -589,6 +529,6 @@ trigger de ignición, sin depender de ningún microcontrolador susceptible a
 \textit{brownouts}.
 
 \textbf{Pregunta específica c:} La comparativa cruzada (Tabla~\ref{tab:comparativa_or})
-demuestra una correlación del 98.6\% en apogeo entre el Trinity 6-DOF y OpenRocket,
-validando la precisión matemática del modelo 6-DOF para predecir la autoridad
-de control de las aletas del T-03.
+muestra una diferencia de $+4.0\%$ en el apogeo entre el Trinity 6-DOF y OpenRocket.
+La comparativa respalda el modelo de trayectoria, pero no evalúa la autoridad de control
+de las aletas, ya que OpenRocket no simula el control canard del T-03.

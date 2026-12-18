@@ -19,12 +19,12 @@ precedentes.
 
 La integración del controlador PID discreto de tres canales en la computadora de
 vuelo Caronte V1, retroalimentado por el estimador EKF9 de nueve estados, se
-demuestra suficiente para mantener el ángulo de inclinación del vehículo T-03
-en su configuración de segunda etapa (margen estático de 0.178 calibres) por
-debajo de los 2.14° durante todo el ascenso propulsado en régimen transónico.
-Esta conclusión valida la hipótesis central de la investigación y demuestra que
-el enfoque de control activo canard es la alternativa técnicamente viable al
-sobredimensionamiento de las aletas traseras pasivas.
+probó en una simulación de vuelo nominal. La inclinación máxima fue de 0.27° y el
+vehículo no superó Mach 0.736. Los canards no se movieron durante el quemado de la
+segunda etapa, por lo que la hipótesis central de la investigación queda pendiente de
+comprobarse mediante simulaciones con perturbaciones. El control activo canard se
+mantiene como la alternativa propuesta al sobredimensionamiento de las aletas
+traseras pasivas.
 
 El teorema de Euler completo con tensor de inercia (incluyendo términos de
 productos de inercia no nulos) se implementa correctamente en la inversión
@@ -45,10 +45,9 @@ batería de 9 V.
 
 \subsection{Sobre la herramienta Trinity 6-DOF}
 
-El simulador Trinity 6-DOF demuestra una correlación del 98.6\% con OpenRocket
-en el apogeo de la segunda etapa, validando la fidelidad del modelo de masa
-variable por interpolación lineal del CG y la integración del teorema de Steiner
-para la contribución del grano propelente. La integración del controlador de
+El simulador Trinity 6-DOF predice un apogeo de 3{,}423 m, frente a los 3{,}291 m de
+OpenRocket, una diferencia de $+4.0\%$. La masa final de la segunda etapa difiere en
+menos del 0.1\%, lo que respalda el modelo de masa variable. La integración del controlador de
 100 Hz mediante retención de orden cero (ZOH) en el integrador RK45 continuo
 es una estrategia numéricamente estable que permite simular el comportamiento
 del sistema digital en lazo cerrado sin requerir un integrador de paso fijo.
