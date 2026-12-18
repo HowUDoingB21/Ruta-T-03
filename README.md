@@ -40,6 +40,8 @@ El vuelo se simuló con dos herramientas independientes: OpenRocket y Trinity 6-
 
 Valores calculados a partir de [`openrocket.csv`](datos/simulacion/openrocket.csv) y [`trinity-6dof.csv`](datos/simulacion/trinity-6dof.csv).
 
+**Sobre el arrastre:** esta corrida de Trinity usó un coeficiente de arrastre fijo de 0.45, no las tablas de CFD. Con las tablas, el apogeo baja a unos 2,480 m. La cercanía con OpenRocket, por lo tanto, no valida los datos de CFD.
+
 ### Control activo
 
 El vuelo de la tabla anterior se simuló con el control deshabilitado. Después se calibró el PID y se simularon 40 vuelos con viento de hasta 8 m/s, ráfagas, perturbaciones en la separación, aletas desalineadas y ruido en los sensores. El objetivo era mantener la inclinación por debajo de 5° al final del quemado de la segunda etapa:
@@ -147,6 +149,7 @@ latexmk -pdf -interaction=nonstopmode main.tex
 
 - No hay datos de vuelo. Todos los resultados de desempeño provienen de simulación.
 - En ambas simulaciones el vehículo se queda cerca de Mach 0.7, por lo que el comportamiento transónico y supersónico no está validado en vuelo simulado.
+- El arrastre está por revisar. A 0° de ángulo de ataque, el CFD da un coeficiente de 1.23 para el cohete completo, contra cerca de 0.62 estimado a partir del vuelo en OpenRocket.
 - El control activo solo se ha probado en simulación, no en hardware ni en vuelo. En 6 de los 40 vuelos simulados con perturbaciones, la inclinación superó el objetivo de 5°.
 - La inercia de la segunda etapa está por verificar en CAD: el valor usado (11.38 kg·m²) parece alto para sus dimensiones. Los 6 vuelos que superaron los 5° son casos con una inercia real de 1.5 kg·m².
 - El bloqueo que debe impedir el encendido de la segunda etapa si el cohete se inclina más de 20° está previsto, pero aún no implementado en el firmware.
