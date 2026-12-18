@@ -40,6 +40,17 @@ El vuelo se simuló con dos herramientas independientes: OpenRocket y Trinity 6-
 
 Valores calculados a partir de [`openrocket.csv`](datos/simulacion/openrocket.csv) y [`trinity-6dof.csv`](datos/simulacion/trinity-6dof.csv).
 
+### Control activo
+
+El vuelo de la tabla anterior se simuló con el control deshabilitado. Después se calibró el PID y se simularon 40 vuelos con viento de hasta 8 m/s, ráfagas, perturbaciones en la separación, aletas desalineadas y ruido en los sensores. El objetivo era mantener la inclinación por debajo de 5° al final del quemado de la segunda etapa:
+
+| | Vuelos por debajo de 5° | Peor caso |
+|---|---:|---:|
+| Sin control | 2 de 40 | 44.6° |
+| Con el PID calibrado | 34 de 40 | 7.9° |
+
+Ganancias: 14 / 0 / 4 en cabeceo y guiñada, y 200 / 200 / 30 en alabeo (Kp / Ki / Kd). Estas pruebas se hicieron en un banco de simulación basado en los modelos de Trinity 6-DOF, al que se le agregó viento.
+
 **Límite de los canards:** a mayor velocidad, mayor es la carga sobre los servos. Según el análisis, la deflexión máxima debería bajar de 35° a unos 8° al llegar a 350 m/s. El cálculo está en el [análisis de autoridad aerodinámica](docs/vehiculo/autoridad-aerodinamica-canards.txt).
 
 ## El vehículo
@@ -136,15 +147,17 @@ latexmk -pdf -interaction=nonstopmode main.tex
 
 - No hay datos de vuelo. Todos los resultados de desempeño provienen de simulación.
 - En ambas simulaciones el vehículo se queda cerca de Mach 0.7, por lo que el comportamiento transónico y supersónico no está validado en vuelo simulado.
-- El control activo aún no está demostrado. En el vuelo simulado incluido estaba deshabilitado durante el quemado de la segunda etapa, porque el PID aún no se había calibrado. Falta repetir la simulación con el control habilitado y con viento u otras perturbaciones.
+- El control activo solo se ha probado en simulación, no en hardware ni en vuelo. En 6 de los 40 vuelos simulados con perturbaciones, la inclinación superó el objetivo de 5°.
+- La inercia de la segunda etapa está por verificar en CAD: el valor usado (11.38 kg·m²) parece alto para sus dimensiones. Los 6 vuelos que superaron los 5° son casos con una inercia real de 1.5 kg·m².
 - El bloqueo que debe impedir el encendido de la segunda etapa si el cohete se inclina más de 20° está previsto, pero aún no implementado en el firmware.
-- La tabla aerodinámica del firmware es provisional y debe sustituirse antes de cualquier vuelo.
+- Las ganancias calibradas y la tabla aerodinámica del T-03 están en la rama [`fix/pid-axis-mapping`](https://github.com/HowUDoingB21/Caronte-V1/tree/fix/pid-axis-mapping) de Caronte V1, aún sin integrar en la versión principal del firmware.
 - El reporte se corrigió después de su entrega. Los cambios y los puntos pendientes están en [CORRECCIONES.md](reporte/CORRECCIONES.md).
 
 ## Trabajo futuro
 
 - Implementar y probar el bloqueo de encendido por inclinación.
-- Calibrar el PID y simular el vuelo con el control habilitado y con perturbaciones.
+- Verificar en banco la dirección de las aletas y el recorrido de los servos con el PID calibrado.
+- Incorporar un modelo de viento a Trinity 6-DOF.
 - Ajustar las ganancias del PID según la velocidad.
 - Cambiar los ángulos de Euler del filtro de Kalman por cuaterniones.
 - Realizar la prueba estática de separación descrita en la [estrategia de validación](docs/gestion/estrategia-de-validacion.txt).
