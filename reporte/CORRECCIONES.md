@@ -15,12 +15,11 @@ Cambios hechos después de la entrega del 17 de mayo de 2026, al comparar el rep
 
 - Las tablas de telemetría y de comparación del capítulo 4 se generaron de nuevo a partir de los archivos.
 - Se retiró la explicación de un pico de cabeceo en t = 1.5 s y de su convergencia, porque ese evento no aparece en los datos.
-- Las conclusiones ya no afirman que la simulación valida el control activo. En los datos disponibles, los canards no se mueven durante el quemado de la segunda etapa.
+- Las conclusiones ya no afirman que la simulación valida el control activo. En la corrida disponible, el control estaba deshabilitado durante el quemado de la segunda etapa porque el PID aún no se había calibrado.
 - Se corrigieron 19 errores de compilación en LaTeX.
 
 ## Pendiente de revisar
 
-- **Control durante la segunda etapa:** los canards registran 0° durante todo el quemado. Falta confirmar si el control estaba habilitado en esa corrida, ya que su configuración no está en el repositorio.
 - **Deflexión de 7.85°:** el análisis la obtiene a 350 m/s, donde termina. La tabla de atenuación y la respuesta a la pregunta específica a la asignan a Mach 1.2 (403.7 m/s).
 - **Bloqueo de encendido a 20°:** el capítulo 5 dice que está implementado en `checkArm()`, pero esa función no existe en el firmware publicado.
 - **Límite de deflexión:** el reporte describe una tabla que varía con la velocidad. El firmware publicado usa un límite fijo de 15° y una tabla aerodinámica provisional.

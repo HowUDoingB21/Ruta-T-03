@@ -136,13 +136,13 @@ latexmk -pdf -interaction=nonstopmode main.tex
 
 - No hay datos de vuelo. Todos los resultados de desempeño provienen de simulación.
 - En ambas simulaciones el vehículo se queda cerca de Mach 0.7, por lo que el comportamiento transónico y supersónico no está validado en vuelo simulado.
-- El control activo aún no está demostrado. En el vuelo simulado incluido, los canards no se mueven durante el quemado de la segunda etapa. Falta una simulación con viento u otras perturbaciones que los ponga a prueba.
+- El control activo aún no está demostrado. En el vuelo simulado incluido estaba deshabilitado durante el quemado de la segunda etapa, porque el PID aún no se había calibrado. Falta repetir la simulación con el control habilitado y con viento u otras perturbaciones.
 - La tabla aerodinámica del firmware es provisional y debe sustituirse antes de cualquier vuelo.
 - El reporte se corrigió después de su entrega. Los cambios y los puntos pendientes están en [CORRECCIONES.md](reporte/CORRECCIONES.md).
 
 ## Trabajo futuro
 
-- Simular el vuelo con perturbaciones para evaluar el control activo.
+- Calibrar el PID y simular el vuelo con el control habilitado y con perturbaciones.
 - Ajustar las ganancias del PID según la velocidad.
 - Cambiar los ángulos de Euler del filtro de Kalman por cuaterniones.
 - Realizar la prueba estática de separación descrita en la [estrategia de validación](docs/gestion/estrategia-de-validacion.txt).

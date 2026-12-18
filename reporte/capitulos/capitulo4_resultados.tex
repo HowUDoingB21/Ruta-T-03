@@ -295,7 +295,7 @@ Límite del análisis & 350.0  & 151.9 & 13.3 & 7.85 \\
 
 A la velocidad de burnout de la segunda etapa (217.5 m/s), una deflexión de solo
 10° genera una fuerza de sustentación de 68.2 N por aleta y un torque de alabeo
-de 5.96 N$\cdot$m. En la simulación 6-DOF disponible los canards no se movieron durante
+de 5.96 N$\cdot$m. En la simulación 6-DOF disponible el control estaba deshabilitado durante
 el quemado de la segunda etapa, por lo que la suficiencia de esta autoridad de control
 queda por comprobarse en vuelo simulado con perturbaciones.
 
@@ -391,10 +391,11 @@ considerado en el diseño.
 
 La inclinación máxima es de 0.27° y se presenta en el apogeo, cuando la velocidad es
 casi nula. Durante el quemado de la segunda etapa la desviación es menor a 0.01° y la
-deflexión registrada de los canards es de 0°. Esta corrida describe la trayectoria
-nominal, pero no permite evaluar la respuesta del PID en esa fase. Para comprobar la hipótesis
-planteada en la Sección~\ref{sec:hipotesis} se requiere una simulación con viento u
-otras perturbaciones.
+deflexión registrada de los canards es de 0°, porque el control estaba deshabilitado: el
+PID aún no se había calibrado. Esta corrida describe la trayectoria nominal, pero no
+permite evaluar la respuesta del PID en esa fase. Para comprobar la hipótesis
+planteada en la Sección~\ref{sec:hipotesis} se requiere calibrar el PID y
+repetir la simulación con el control habilitado y con viento u otras perturbaciones.
 
 \subsection{Análisis de masa variable y CG móvil por efecto Steiner}
 \label{ssec:cg_movil}
@@ -512,7 +513,7 @@ Capítulo I:
 
 \textbf{Pregunta general:} En el vuelo nominal simulado con Trinity 6-DOF la inclinación
 máxima es de $0.27°$, muy por debajo del límite de $20°$ definido por la TRA. Sin embargo,
-el vuelo no supera Mach 0.736 y los canards no actuaron durante el quemado de la segunda
+el vuelo no supera Mach 0.736 y el control estaba deshabilitado durante el quemado de la segunda
 etapa. Los datos disponibles no bastan para confirmar que el sistema canard PID garantiza
 la estabilidad con un margen estático de 0.178 calibres ante perturbaciones.
 

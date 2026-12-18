@@ -20,9 +20,10 @@ precedentes.
 La integración del controlador PID discreto de tres canales en la computadora de
 vuelo Caronte V1, retroalimentado por el estimador EKF9 de nueve estados, se
 probó en una simulación de vuelo nominal. La inclinación máxima fue de 0.27° y el
-vehículo no superó Mach 0.736. Los canards no se movieron durante el quemado de la
-segunda etapa, por lo que la hipótesis central de la investigación queda pendiente de
-comprobarse mediante simulaciones con perturbaciones. El control activo canard se
+vehículo no superó Mach 0.736. El control estaba deshabilitado durante el quemado de
+la segunda etapa porque el PID aún no se había calibrado, por lo que la hipótesis central
+de la investigación queda pendiente de comprobarse mediante simulaciones con el control
+habilitado y con perturbaciones. El control activo canard se
 mantiene como la alternativa propuesta al sobredimensionamiento de las aletas
 traseras pasivas.
 
