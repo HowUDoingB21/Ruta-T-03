@@ -6,9 +6,18 @@ Diseño y simulación de un cohete experimental de dos etapas con control activo
   <img src="reporte/imagenes/render_t03_completo.png" alt="Render del cohete T-03 completo" width="620">
 </p>
 
-> **Estado:** diseño validado por simulación. El vehículo no ha volado. La manufactura del motor se suspendió por restricciones de seguridad de la universidad; la electrónica se fabricó y se probó en tierra.
+> **Estado:** diseño simulado. El vehículo no ha volado. La manufactura del motor se suspendió por restricciones de seguridad de la universidad; la electrónica se fabricó y se probó en tierra.
 
-**English summary:** T-03 is a student-designed two-stage experimental rocket with active canard control. This repository gathers its design documents, CFD and flight simulation data, electronics schematics and report. The flight computer firmware, ground station, 6-DOF simulator and engineering tools were developed for the project and are linked as submodules. The vehicle has been simulated but not flown.
+**English summary:** T-03 is a student-designed two-stage experimental rocket with active canard control. This repository gathers its design documents, CFD and flight simulation data, electronics schematics and report. The flight computer firmware, ground station, 6-DOF simulator and engineering tools were developed for the project and are linked as submodules. The vehicle has been simulated but not flown. Bogar Gallegos designed the vehicle, electronics, firmware and software, and ran the simulations. Manufacturing, visual detection and the propulsion report were the work of other team members.
+
+## Mi participación
+
+Soy Bogar Gallegos y desarrollé el proyecto, con excepción de la manufactura, la detección visual y el reporte de propulsión, que estuvieron a cargo de otros integrantes del equipo. Mi trabajo incluyó:
+
+- Diseño del vehículo, del módulo de actuación y de los sistemas de separación y recuperación.
+- Electrónica y firmware de la computadora de vuelo Caronte V1, y su estación terrena.
+- Simulador de vuelo Trinity 6-DOF y herramientas SimSweep, Aero-analysis y PlyPlanner.
+- Análisis aerodinámico con CFD y simulaciones de vuelo.
 
 ## El problema
 
@@ -31,7 +40,7 @@ El vuelo se simuló con dos herramientas independientes: OpenRocket y Trinity 6-
 
 Valores calculados a partir de [`openrocket.csv`](datos/simulacion/openrocket.csv) y [`trinity-6dof.csv`](datos/simulacion/trinity-6dof.csv).
 
-**Límite de los canards:** a mayor velocidad, mayor es la carga sobre los servos. Por eso la deflexión máxima permitida baja de 35° a unos 8° al llegar a 350 m/s. El cálculo está en el [análisis de autoridad aerodinámica](docs/vehiculo/autoridad-aerodinamica-canards.txt).
+**Límite de los canards:** a mayor velocidad, mayor es la carga sobre los servos. Según el análisis, la deflexión máxima debería bajar de 35° a unos 8° al llegar a 350 m/s. El cálculo está en el [análisis de autoridad aerodinámica](docs/vehiculo/autoridad-aerodinamica-canards.txt).
 
 ## El vehículo
 
@@ -127,10 +136,13 @@ latexmk -pdf -interaction=nonstopmode main.tex
 
 - No hay datos de vuelo. Todos los resultados de desempeño provienen de simulación.
 - En ambas simulaciones el vehículo se queda cerca de Mach 0.7, por lo que el comportamiento transónico y supersónico no está validado en vuelo simulado.
-- En los datos de Trinity incluidos la inclinación no pasa de 0.3°. Falta documentar una simulación con viento u otras perturbaciones fuertes que ponga a prueba el control.
+- El control activo aún no está demostrado. En el vuelo simulado incluido, los canards no se mueven durante el quemado de la segunda etapa. Falta una simulación con viento u otras perturbaciones que los ponga a prueba.
+- La tabla aerodinámica del firmware es provisional y debe sustituirse antes de cualquier vuelo.
+- El reporte se corrigió después de su entrega. Los cambios y los puntos pendientes están en [CORRECCIONES.md](reporte/CORRECCIONES.md).
 
 ## Trabajo futuro
 
+- Simular el vuelo con perturbaciones para evaluar el control activo.
 - Ajustar las ganancias del PID según la velocidad.
 - Cambiar los ángulos de Euler del filtro de Kalman por cuaterniones.
 - Realizar la prueba estática de separación descrita en la [estrategia de validación](docs/gestion/estrategia-de-validacion.txt).
