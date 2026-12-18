@@ -55,9 +55,9 @@ del sistema digital en lazo cerrado sin requerir un integrador de paso fijo.
 
 \subsection{Sobre la conformidad del diseño con el marco normativo}
 
-El análisis del marco normativo aplicable al proyecto demuestra que el diseño del
-T-03 satisface de manera documentada y cuantificable cada restricción regulatoria
-identificada:
+El análisis del marco normativo aplicable al proyecto permite identificar los criterios
+que el diseño del T-03 ya atiende y uno que queda pendiente, el bloqueo por ángulo
+crítico:
 
 \begin{itemize}
   \item La EIRP del sistema de telemetría (21.65 dBm / 146.22 mW) opera al 3.65\%
@@ -65,10 +65,10 @@ identificada:
     banda ISM de 915 MHz bajo el régimen de espectro libre sin concesión.
 
   \item El criterio de bloqueo por ángulo crítico de la TRA ($\theta < 20°$ para
-    autorizar la ignición de segunda etapa) está implementado en la función
-    \texttt{checkArm()} de la \texttt{FlightFSM}: el ángulo máximo observado en
-    simulación durante la fase de coasting acoplado es inferior a $3°$, con un
-    margen de seguridad de $17°$ respecto al umbral de la TRA.
+    autorizar la ignición de segunda etapa) está previsto en el diseño, pero aún no está
+    implementado. El firmware actual enciende la segunda etapa al cumplirse un tiempo
+    de espera, sin comprobar la inclinación. Este bloqueo debe implementarse y
+    probarse antes de cualquier vuelo.
 
   \item El mecanismo de detección de apogeo del EKF9 satisface el criterio de
     redundancia de la TRA al requerir la convergencia simultánea del estimador
@@ -166,6 +166,11 @@ fundamentadas en el análisis crítico realizado a la literatura técnica y en
 las limitaciones detectadas durante el desarrollo del proyecto:
 
 \begin{enumerate}[label=\arabic*)]
+  \item \textbf{Bloqueo de ignición por ángulo crítico:} Se propone agregar a la
+    \texttt{FlightFSM} una comprobación de la inclinación estimada por el EKF9 que
+    impida la ignición de la segunda etapa cuando la desviación respecto a la vertical
+    supere los 20°, como lo establece la TRA.
+
   \item \textbf{Control adaptativo por ganancia programada (\textit{gain scheduling}):}
     En lugar de ganancias PID fijas, se propone implementar un esquema de
     ganancia programada donde $K_p(M)$, $K_i(M)$ y $K_d(M)$ son funciones

@@ -137,11 +137,13 @@ latexmk -pdf -interaction=nonstopmode main.tex
 - No hay datos de vuelo. Todos los resultados de desempeño provienen de simulación.
 - En ambas simulaciones el vehículo se queda cerca de Mach 0.7, por lo que el comportamiento transónico y supersónico no está validado en vuelo simulado.
 - El control activo aún no está demostrado. En el vuelo simulado incluido estaba deshabilitado durante el quemado de la segunda etapa, porque el PID aún no se había calibrado. Falta repetir la simulación con el control habilitado y con viento u otras perturbaciones.
+- El bloqueo que debe impedir el encendido de la segunda etapa si el cohete se inclina más de 20° está previsto, pero aún no implementado en el firmware.
 - La tabla aerodinámica del firmware es provisional y debe sustituirse antes de cualquier vuelo.
 - El reporte se corrigió después de su entrega. Los cambios y los puntos pendientes están en [CORRECCIONES.md](reporte/CORRECCIONES.md).
 
 ## Trabajo futuro
 
+- Implementar y probar el bloqueo de encendido por inclinación.
 - Calibrar el PID y simular el vuelo con el control habilitado y con perturbaciones.
 - Ajustar las ganancias del PID según la velocidad.
 - Cambiar los ángulos de Euler del filtro de Kalman por cuaterniones.
