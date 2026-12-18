@@ -1,0 +1,18 @@
+[submodule "software/Caronte-V1"]
+	path = software/Caronte-V1
+	url = https://github.com/HowUDoingB21/Caronte-V1.git
+[submodule "software/Caronte-GS"]
+	path = software/Caronte-GS
+	url = https://github.com/HowUDoingB21/Caronte-GS.git
+[submodule "software/trinity-6dof-simulator"]
+	path = software/trinity-6dof-simulator
+	url = https://github.com/HowUDoingB21/trinity-6dof-simulator.git
+[submodule "software/SimSweep"]
+	path = software/SimSweep
+	url = https://github.com/HowUDoingB21/SimSweep.git
+[submodule "software/Aero-analysis"]
+	path = software/Aero-analysis
+	url = https://github.com/HowUDoingB21/Aero-analysis.git
+[submodule "software/PlyPlanner"]
+	path = software/PlyPlanner
+	url = https://github.com/HowUDoingB21/PlyPlanner.git

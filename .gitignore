@@ -1,0 +1,20 @@
+# LaTeX
+reporte/*.aux
+reporte/capitulos/*.aux
+reporte/*.bbl
+reporte/*.blg
+reporte/*.log
+reporte/*.lof
+reporte/*.lot
+reporte/*.out
+reporte/*.toc
+reporte/*.fls
+reporte/*.fdb_latexmk
+reporte/main.pdf
+
+# Python
+__pycache__/
+
+# Sistema
+.DS_Store
+Thumbs.db
