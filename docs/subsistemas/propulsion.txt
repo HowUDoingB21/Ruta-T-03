@@ -1,8 +1,8 @@
 ARQUITECTURA MATEMATICA Y DISENO PROPULSIVO - MOTOR SOLIDO T-03
 Proyecto: Trinity / Mision Meteorum (Vehiculo T-03)
-Documento de Referencia: Resumen y directrices de calculo propulsivo y tobera Rao.
+Documento de Referencia: Resumen del calculo propulsivo y tobera Rao.
 
-[INSTRUCCION CRITICA PARA CLAUDE]: Es imperativo que consultes y revises directamente el archivo original "REPORTE DE PROPULSIÓN.pdf" adjunto en el repositorio. Dicho documento contiene figuras geometricas clave (como el Perfil de la Tobera Rao en la Figura 2 y la trayectoria balistica en la Figura 3) y tablas de parametros (Tablas 1 a 5) que debes extraer y analizar para completar el marco teorico y de resultados en el reporte.
+El reporte original, con las figuras de la tobera y la trayectoria y las tablas de parametros, esta en reporte-propulsion.pdf.
 
 ===============================================================================
 1. PROPOSITO DEL MODELO COMPUTACIONAL DE PROPULSION
@@ -10,9 +10,9 @@ Documento de Referencia: Resumen y directrices de calculo propulsivo y tobera Ra
 El documento detalla el desarrollo de una herramienta computacional (basada en MATLAB) para el diseno y optimizacion de un motor cohete de combustible solido. El objetivo principal es calcular la masa exacta de propelente requerida para alcanzar un apogeo objetivo de 10,000 metros (10 km) con un error relativo menor al 0.01%, considerando el decaimiento de la masa y el arrastre aerodinamico variante con la altitud.
 
 ===============================================================================
-2. ECUACIONES FUNDAMENTALES Y OPTIMIZACION (DIRECTRICES PARA LA TESINA)
+2. ECUACIONES FUNDAMENTALES Y OPTIMIZACION
 ===============================================================================
-Claude, para la redaccion del Capitulo III, debes extraer y explicar las siguientes ecuaciones fundamentales presentes en el reporte:
+El reporte utiliza las siguientes ecuaciones fundamentales:
 
 * Dinamica Vertical:
   La ecuacion diferencial de movimiento vertical que gobierna el vuelo:
@@ -29,9 +29,9 @@ Claude, para la redaccion del Capitulo III, debes extraer y explicar las siguien
 ===============================================================================
 3. DISENO TERMODINAMICO Y GEOMETRIA DE TOBERA (PERFIL RAO)
 ===============================================================================
-El software calcula no solo el empuje (T = flujo_masico * Isp * g0), sino la geometria interna optima para la expansion de los gases. Claude debe citar los parametros estructurales que garantizan el "Fail Safe" frente a un KATO (Disassembly Rapido no Planificado).
+El software calcula no solo el empuje (T = flujo_masico * Isp * g0), sino la geometria interna optima para la expansion de los gases.
 
-Parametros clave a mencionar derivados del reporte:
+Parametros clave del reporte:
 * Geometria de la Camara: Diametro de camara (77.92 mm), Nucleo (30.0 mm) y Longitud del grano (8491.5 mm). Relacion de esbeltez de 109.0.
 * Geometria de la Tobera: Tobera tipo campana (Rao) disenada para expansion completa. Relacion de expansion Ae/At = 9.625, produciendo un Mach de salida de 3.884 y un empuje real estimado de 22,896 N (tomando una eficiencia de divergencia del 97.1%).
 
@@ -40,6 +40,6 @@ Parametros clave a mencionar derivados del reporte:
 ===============================================================================
 El codigo se extiende a trayectorias multidimensionales simulando lanzamientos inclinados (ej. 80 grados respecto a la horizontal). 
 
-Claude debe resaltar la comparacion de consistencia metodologica mencionada en las conclusiones:
+Comparacion de consistencia metodologica incluida en las conclusiones:
 * La integracion de vuelo estrictamente vertical mediante integradores de alto orden (ode45) resulta en el apogeo perfecto de 10,000 m.
 * Al someter el vehiculo a una simulacion balistica 2D usando el metodo de Euler mejorado (lanzamiento a 80 grados), el alcance logico de la trayectoria curva es evaluado en paralelo, demostrando la robustez matematica de la herramienta para realizar analisis de dispersion.

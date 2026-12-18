@@ -124,4 +124,4 @@ Componentes de Codigo y Archivos Disponibles en el Espacio de Trabajo:
 * Frames_EXP.py: Herramienta de automatizacion para la extraccion de frames de video para el dataset.
 * labels.py: Script auxiliar para el procesamiento de etiquetas en formato YOLO.
 
-[NOTA DE CONTEXTO PARA CLAUDE/TESINA]: Este documento de vision artificial representa un capitulo tecnologico crucial para el Marco Metodologico e Ingenieria de Detalle de la tesis. Demuestra la capacidad del grupo de desarrollo de diversificar soluciones de tracking de vectores aereos combinando tecnicas avanzadas de redes neuronales convolucionales en tiempo real (YOLOv8n) con estimaciones cinematicas clasicas (Filtro de Kalman y ByteTrack) para generar bucles de control de lazo cerrado estables y predecibles.
+El modulo combina una red neuronal convolucional en tiempo real (YOLOv8n) con estimaciones cinematicas clasicas (Filtro de Kalman y ByteTrack).

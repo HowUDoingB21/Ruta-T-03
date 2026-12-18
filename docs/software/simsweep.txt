@@ -15,7 +15,7 @@ SimSweep es una aplicacion de escritorio que actua como un cliente intermedio pa
 ===============================================================================
 2. LOGICA MATEMATICA DE PARAMETRIZACION VECTORIAL
 ===============================================================================
-ATENCION CLAUDE: En el Capitulo III, al describir la automatizacion del CFD, debes explicar matematicamente como el software altera las condiciones de frontera (Boundary Conditions) de la simulacion base sin modificar la geometria 3D.
+El software altera las condiciones de frontera (Boundary Conditions) de la simulacion base sin modificar la geometria 3D.
 
 -> Funcion objetivo: compute_velocity_vector() y make_velocity_bc()
 En lugar de rotar el modelo 3D del cohete para simular diferentes angulos de ataque (lo cual requeriria re-mallar todo el dominio, consumiendo creditos y horas de computo), el software rota el vector de velocidad del flujo de entrada (Velocity Inlet).
@@ -31,10 +31,9 @@ Dada una Velocidad de magnitud (V) y un Angulo de Ataque (alpha) en grados:
 Adicionalmente, la funcion set_material_density() busca recursivamente el material del dominio de fluidos y sobreescribe su valor de densidad para simular diferentes altitudes atmosfericas.
 
 ===============================================================================
-3. ESTRUCTURA DE IDENTIFICADORES EN SIMSCALE (DIRECTRIZ ESTRICTA)
+3. ESTRUCTURA DE IDENTIFICADORES EN SIMSCALE
 ===============================================================================
-[NOTA CRITICA DE INGENIERIA PARA LA TESINA]: 
-El software requiere que el usuario introduzca los identificadores del proyecto para clonar la configuracion. En el manual de usuario o explicacion de operacion dentro del marco metodologico DEBE aclararse estrictamente lo siguiente sobre las direcciones web de la plataforma:
+El software requiere que el usuario introduzca los identificadores del proyecto para clonar la configuracion. Se localizan asi en las direcciones web de la plataforma:
 
 * Project ID: Se obtiene de la configuracion de la plataforma.
 * Simulation ID (Sim ID): Es la cadena alfanumerica que se encuentra en la URL de SimScale inmediatamente despues del parametro "pid=".

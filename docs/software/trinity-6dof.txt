@@ -14,17 +14,17 @@ El Trinity 6-DOF Simulator es un entorno de simulacion numerica y computacional 
 ===============================================================================
 2. NUCLEO DE FISICA Y CINEMATICA TRASLACIONAL Y ROTACIONAL (core/physics.py)
 ===============================================================================
-ATENCION CLAUDE: Este es el motor matematico central de la simulacion. Para el Capitulo III y IV de la tesina, DEBES extraer las ecuaciones diferenciales en tiempo continuo expresadas en el codigo y transcribirlas en notacion formal de mecanica racional (LaTeX):
+Este es el motor matematico central de la simulacion. Implementa las siguientes ecuaciones diferenciales en tiempo continuo:
 
 2.1. Cinemática y Dinámica de Traslación (3 Grados de Libertad)
 * Estado de Posicion (r) y Velocidad (v) en el Sistema de Referencia Inercial (NED o ECI):
   - Derivada de la posicion: dr/dt = v
   - Derivada de la velocidad: dv/dt = (F_propulsion + F_aerodinamica) / m + g
-* Claude debe extraer como el codigo transforma el vector de fuerzas del sistema de referencia del cuerpo (Body Frame) al sistema inercial usando la matriz de rotacion derivada de los cuaterniones.
+* El codigo transforma el vector de fuerzas del sistema de referencia del cuerpo (Body Frame) al sistema inercial usando la matriz de rotacion derivada de los cuaterniones.
 
 2.2. Cinemática y Dinámica de Rotación (3 Grados de Libertad)
 * Representacion de Actitud mediante Cuaterniones (q = [qw, qx, qy, qz]):
-  Evita la alucinacion de singularidades por bloqueo de cardan (Gimbal Lock). El codigo implementa la ecuacion diferencial cinemática de la actitud:
+  Evita singularidades por bloqueo de cardan (Gimbal Lock). El codigo implementa la ecuacion diferencial cinemática de la actitud:
   - dq/dt = 0.5 * q o omega
   Donde 'o' representa el producto de cuaterniones y 'omega' es el vector de velocidad angular en el sistema del cuerpo [p, q, r].
 * Ecuaciones de Euler para Dinámica de Rotación:
@@ -38,11 +38,11 @@ ATENCION CLAUDE: Este es el motor matematico central de la simulacion. Para el C
 Este modulo calcula las fuerzas externas no propulsivas que actuan sobre las superficies de fibra de carbono del cohete.
 
 3.1. Modelo Atmosferico ISA (core/atmosphere.py)
-* Ecuaciones implementedas: Implementacion de la Atmosfera Estandar Internacional (ISA) dividida por capas altimetricas.
-* Ecuaciones de salida a extraer: Variacion de la Temperatura (T) con el gradiente termico, la Presion (P) usando la ley barometrica y la Densidad del aire (rho) mediante la ecuacion de estado de los gases ideales: rho = P / (R * T). Estas variables afectan directamente la velocidad del sonido (Numero de Mach) y la presion dinamica (q_dyn = 0.5 * rho * V^2).
+* Ecuaciones implementadas: Atmosfera Estandar Internacional (ISA) dividida por capas altimetricas.
+* Ecuaciones de salida: Variacion de la Temperatura (T) con el gradiente termico, la Presion (P) usando la ley barometrica y la Densidad del aire (rho) mediante la ecuacion de estado de los gases ideales: rho = P / (R * T). Estas variables afectan directamente la velocidad del sonido (Numero de Mach) y la presion dinamica (q_dyn = 0.5 * rho * V^2).
 
 3.2. Fuerzas y Momentos Aerodinamicos (core/aerodynamics.py)
-* Angulo de Ataque (alpha) y Resbalamiento (beta): Claude debe documentar las formulas trigonometricas que usa el simulador para proyectar las velocidades locales del cohete y determinar alpha y beta:
+* Angulo de Ataque (alpha) y Resbalamiento (beta): el simulador proyecta las velocidades locales del cohete para determinar alpha y beta:
   - alpha = arctan2(v_z, v_x)
   - beta = arcsin(v_y / V_total)
 * Evaluacion de Fuerzas: Muestra como se multiplican los coeficientes (CL, CD) interpolados desde las tablas generadas por AeroSim Analyzer por la presion dinamica y el area de referencia:
@@ -52,7 +52,7 @@ Este modulo calcula las fuerzas externas no propulsivas que actuan sobre las sup
 ===============================================================================
 4. MODELADO MASICO DINAMICO (core/mass_model.py)
 ===============================================================================
-Un cohete experimental es un sistema de masa variable. Claude debe explicar matematicamente como el software actualiza las propiedades inerciales en cada paso de integracion (dt) debido al consumo del propelente solido:
+Un cohete experimental es un sistema de masa variable. El software actualiza las propiedades inerciales en cada paso de integracion (dt) debido al consumo del propelente solido:
 
 * Masa Total Inversa: m(t) = m_seco + m_propelente(t). El consumo es proporcional al empuje (Thrust) dividido por el Impulso Especifico (Isp) y la gravedad.
 * Centro de Gravedad Dinamico (CG): Desplazamiento lineal del CG a lo largo del eje X (longitudinal) a medida que el grano de propelente se quema.
@@ -69,5 +69,5 @@ Para que la simulacion sea representativa (Hardware/Software in the loop concept
 ===============================================================================
 6. VALIDACION DE DATOS Y CORRESPONDENCIA DE ARCHIVOS
 ===============================================================================
-* Archivo de Resultados: ResultadosSimulacionTelemetria_trinity-6dof-simulator.csv
-* Claude debe utilizar este mapa para justificar que la telemetria exportada (columnas como `roll_deg`, `pitch_deg`, `vz`, `q_dyn`) no es aleatoria, sino el resultado riguroso de integrar numéricamente las ecuaciones de Euler y Navier-Stokes parametrizadas a traves de este software propio.
+* Archivo de Resultados: datos/simulacion/trinity-6dof.csv
+* Contenido: telemetria exportada por el simulador (columnas como `roll_deg`, `pitch_deg`, `vz`, `q_dyn`), obtenida al integrar numericamente las ecuaciones de movimiento.

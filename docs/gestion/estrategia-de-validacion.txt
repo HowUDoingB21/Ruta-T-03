@@ -12,12 +12,12 @@ Debido a la suspension temporal de pruebas fisicas de banco dictaminada por prot
 ===============================================================================
 Para corroborar la viabilidad de la logica de estabilizacion activa antes de un vuelo real, se desarrollo un entorno de simulacion propio denominado "trinity-6dof-simulator". 
 
-Esta herramienta computacional integro todos los modelos matematicos desarrollados a lo largo del proyecto: matrices aerodinamicas, curvas de empuje de motores, variacion del centro de gravedad por consumo de propelente y el modelado masico. El simulador ejecuto el algoritmo PID sobre estos datos, generando como salida el archivo "ResultadosSimulacionTelemetria_trinity-6dof-simulator.csv".
+Esta herramienta computacional integro todos los modelos matematicos desarrollados a lo largo del proyecto: matrices aerodinamicas, curvas de empuje de motores, variacion del centro de gravedad por consumo de propelente y el modelado masico. El simulador ejecuto el algoritmo PID sobre estos datos, generando como salida el archivo "datos/simulacion/trinity-6dof.csv".
 
 Resultados obtenidos de la simulacion:
-* La matriz de datos confirma que el vehiculo es capaz de corregir perturbaciones iniciales mediante las ganancias PID establecidas.
-* Se validan los limites teoricos de deflexion (actuacion canard) frente a las variables de velocidad y presion dinamica.
-* Aunque el modelo numerico no reemplaza las incertidumbres del entorno real, demuestra matematicamente que el hardware y el algoritmo seleccionado poseen la autoridad suficiente para estabilizar la segunda etapa inestable.
+* En el vuelo nominal la inclinacion no supero 0.27 grados y los canards no se movieron durante el quemado de la segunda etapa.
+* Los limites de deflexion se calcularon por separado, en el analisis de autoridad aerodinamica.
+* El modelo numerico no reemplaza las incertidumbres del entorno real. Falta simular perturbaciones para evaluar la capacidad del control de estabilizar la segunda etapa.
 
 ===============================================================================
 3. PRUEBAS DE SUPERFICIE Y SUBSISTEMAS AVIONICOS (CARONTE V1)

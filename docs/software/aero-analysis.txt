@@ -16,7 +16,7 @@ AeroSim Analyzer es un software de escritorio propietario desarrollado en Python
 ===============================================================================
 2. PREPROCESAMIENTO MATEMATICO (CONVERSION A COEFICIENTES)
 ===============================================================================
-El primer nucleo critico del software se encarga de aislar la dependencia ambiental de las fuerzas fisicas obtenidas en la simulacion. Claude debe documentar estas ecuaciones para el Capitulo III.
+El primer nucleo critico del software se encarga de aislar la dependencia ambiental de las fuerzas fisicas obtenidas en la simulacion.
 
 * Calculo de la Presion Dinamica (q):
   El software calcula la presion dinamica usando la densidad atmosferica local (rho) y el cuadrado de la velocidad de flujo (V).
@@ -29,9 +29,9 @@ El primer nucleo critico del software se encarga de aislar la dependencia ambien
   - Eficiencia Aerodinamica (L/D) = CL / CD
 
 ===============================================================================
-3. MODELADO DE SUPERFICIES Y ALGORITMOS DE INTERPOLACION (NUCLEOS DE TESIS)
+3. MODELADO DE SUPERFICIES Y ALGORITMOS DE INTERPOLACION
 ===============================================================================
-ATENCION CLAUDE: El bloque "fit_surface" en el codigo contiene los modelos analiticos que permiten al cohete predecir su comportamiento fuera de los puntos discretos simulados en CFD. Debes extraer esta logica y convertirla en ecuaciones LaTeX para la ingenieria de detalle.
+El bloque "fit_surface" contiene los modelos analiticos que permiten al cohete predecir su comportamiento fuera de los puntos discretos simulados en CFD.
 
 3.1. Metodo Fisico: Regresion Polinomial Independiente (Recomendado)
   - Logica: Aprovecha que el coeficiente (CL o CD) es independiente de la velocidad supersonica o subsonica bajo un modelo incompresible. Aisla el CL(alpha) y realiza una regresion por minimos cuadrados (np.linalg.lstsq) para encontrar los pesos (coeffs_1d).
@@ -52,4 +52,4 @@ ATENCION CLAUDE: El bloque "fit_surface" en el codigo contiene los modelos anali
 4. ANALISIS DE RESIDUOS Y METRICAS DE ERROR
 ===============================================================================
 * Evaluacion del Modelo: Despues de crear el ajuste superficial, el software evalua la distancia entre la nube de puntos bruta del simulador y la prediccion del modelo.
-* Error Cuadratico Medio (RMSE) y Coeficiente de Determinacion (R^2): Claude debe justificar en el documento final que estas metricas aseguran que las ganancias calculadas para el PID estaran basadas en perfiles matematicos confiables, evitando inestabilidades por "ruido" en la matriz aerodinamica interpolada.
+* Error Cuadratico Medio (RMSE) y Coeficiente de Determinacion (R^2): Estas metricas indican que tan bien representa el modelo ajustado a los datos de CFD antes de usarlo en el calculo del control.

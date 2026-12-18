@@ -16,7 +16,7 @@ Esta sección describe los parámetros físicos y aerodinámicos del vehículo e
 * **Margen de Estabilidad:** 1.71 calibres
 * **Material del fuselaje:** Fibra de carbono Bi-Axial
 
-[NOTA DE CONTEXTO PARA REDACCIÓN]: El margen de estabilidad de 1.71 calibres indica un vuelo inicial inherentemente estable y seguro durante el impulso de la primera etapa, permitiendo que el vehículo gane velocidad y altitud sin depender críticamente de correcciones activas agresivas en los primeros instantes del vuelo.
+El margen de estabilidad de 1.71 calibres indica un vuelo inicial inherentemente estable y seguro durante el impulso de la primera etapa, permitiendo que el vehículo gane velocidad y altitud sin depender críticamente de correcciones activas agresivas en los primeros instantes del vuelo.
 
 ---
 
@@ -26,7 +26,7 @@ Esta sección describe los parámetros físicos y aerodinámicos del vehículo e
 * **Diámetro de la base:** 11.5 cm
 * **Material:** Fibra de vidrio
 
-[NOTA DE CONTEXTO PARA REDACCIÓN]: Se utiliza fibra de vidrio en la nariz en lugar de fibra de carbono para garantizar la permeabilidad a las ondas de radio (RF transparent), lo cual es crítico para los sistemas de telemetría, transmisión de datos del controlador Caronte V1 y recepción GPS.
+Se utiliza fibra de vidrio en la nariz en lugar de fibra de carbono para garantizar la permeabilidad a las ondas de radio (RF transparent), lo cual es crítico para los sistemas de telemetría, transmisión de datos del controlador Caronte V1 y recepción GPS.
 
 ---
 
@@ -54,7 +54,7 @@ Esta sección describe los parámetros de la segunda etapa una vez que el mecani
 * **Margen de Estabilidad:** 0.178 calibres
 * **Material del fuselaje:** Fibra de carbono Bi-Axial
 
-[NOTA DE CONTEXTO PARA REDACCIÓN - CRÍTICO]: El margen de estabilidad pasiva de la segunda etapa cae drásticamente a 0.178 calibres. En cohetería tradicional, un margen menor a 1.0 calibre se considera marginalmente estable o inestable. Este parámetro es la justificación principal de la tesis: demuestra la necesidad absoluta e imperativa del **sistema de control aerodinámico activo** desarrollado internamente para mantener la orientación y alcanzar el apogeo proyectado de 3 km.
+El margen de estabilidad pasiva de la segunda etapa cae drásticamente a 0.178 calibres. En cohetería tradicional, un margen menor a 1.0 calibre se considera marginalmente estable o inestable. Este parámetro es la justificación principal de la tesis: demuestra la necesidad absoluta e imperativa del **sistema de control aerodinámico activo** desarrollado internamente para mantener la orientación y alcanzar el apogeo proyectado de 3 km.
 
 ---
 
@@ -70,4 +70,4 @@ Aletas acopladas a la segunda etapa.
 * **Perfil Alar:** NACA 0008
 * **Material:** Fibra de carbono Bi-Axial
 
-[NOTA DE CONTEXTO PARA REDACCIÓN]: A diferencia de las aletas de la primera etapa, estas cuentan con un perfil aerodinámico simétrico (NACA 0008). Este perfil minimiza la resistencia de onda a altas velocidades y proporciona un flujo predecible para las superficies de control móviles, permitiendo que el software de estabilización calcule los coeficientes aerodinámicos de manera precisa.
+A diferencia de las aletas de la primera etapa, estas cuentan con un perfil aerodinámico simétrico (NACA 0008). Este perfil minimiza la resistencia de onda a altas velocidades y proporciona un flujo predecible para las superficies de control móviles, permitiendo que el software de estabilización calcule los coeficientes aerodinámicos de manera precisa.

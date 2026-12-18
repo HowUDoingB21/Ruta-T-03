@@ -12,12 +12,12 @@ PlyPlanner es una herramienta informatica con interfaz grafica orientada a la lo
 * Flujo de Operacion: tab_componentes.py (Manejo de entradas) -> geometria.py (Calculo analitico y nesting) -> tab_resultados.py (Exportacion numerica y facturacion).
 
 ===============================================================================
-2. MODELOS MATEMATICOS DE GEOMETRIA (DIRECTRICES PARA TESIS)
+2. MODELOS MATEMATICOS DE GEOMETRIA
 ===============================================================================
-ATENCION CLAUDE: El modulo "geometria.py" contiene ecuaciones analiticas cerradas que deben transcribirse al formato LaTeX en el Capitulo III para demostrar como el software obtiene las areas de aplicacion de laminado antes del nesting.
+El modulo "geometria.py" contiene las ecuaciones analiticas cerradas con las que el software obtiene las areas de aplicacion de laminado antes del nesting.
 
 2.1. Conos y Ojivas de Transicion (cone_info)
-El algoritmo diferencia tres perfiles. Se requiere explicar la ecuacion desarrollada para la "Ojiva Tangente" que utiliza el software cuando la altura (h) es mayor o igual al radio (r):
+El algoritmo diferencia tres perfiles. La "Ojiva Tangente" se utiliza cuando la altura (h) es mayor o igual al radio (r):
 * Radio de curvatura (rho): (r^2 + h^2) / (2 * r)
 * Area Superficial (A): 2 * pi * (rho^2 * arcsin(h / rho) - rho * h)
 * Longitud del arco: rho * arcsin(h / rho)
@@ -41,7 +41,7 @@ Antes de empaquetar, el software reduce la geometria del cohete a cajas contened
 4. ALGORITMO DE OPTIMIZACION GLOBAL (SKYLINE PACKING / MAXRECTS)
 ===============================================================================
 -> Funcion objetivo: maxrects_pack() y _skyline_run() en geometria.py
-Este es el nucleo de investigacion de operaciones del software. Claude debe detallar este algoritmo heuristico de distribucion:
+Este es el nucleo de investigacion de operaciones del software. Funciona asi:
 * Logica: El programa recibe un rollo de tela con un ancho fijo comercial y busca la longitud lineal (n) minima necesaria para cortar todas las cajas contenedoras.
 * Metodo Heuristico: Ejecuta un algoritmo de "Skyline Packing". A medida que acomoda rectangulos, evalua "pisos" o huecos disponibles (skylines) probando rotaciones de 90 grados para cada pieza (orientacion de hilos de fibra).
 * Validacion por Fuerza Bruta (Estrategias): El sistema evalua simultaneamente 4 ordenamientos de la lista de piezas para garantizar el minimo desperdicio absoluto:

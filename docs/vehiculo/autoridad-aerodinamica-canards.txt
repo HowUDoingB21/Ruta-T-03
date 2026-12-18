@@ -54,7 +54,7 @@ Para evaluar la ganancia del sistema de control, se simulo el efecto de una defl
 
 * Velocidad Angular Estacionaria (Omega): Estima la tasa de rotacion pura en el eje longitudinal en ausencia de amortiguamiento corporal. La tasa de roll potencial escala linealmente de 19.94 rad/s (1,142 deg/s) a 10 m/s, cruzando por los 472.95 rad/s en el momento del hot-staging, hasta un limite teorico extremo de 698.13 rad/s (39,999 deg/s) a 350 m/s.
 
-[NOTA DE CONTEXTO PARA CLAUDE/TESINA]: Estos datos demuestran matematicamente que el sistema de control cuenta con 'autoridad compensada'. A pesar de que la mecanica restringe el movimiento de la aleta a velocidades supersonicas/transonicas para proteger los servos, la fisica del fluido compensa la perdida de angulo incrementando drasticamente la fuerza por unidad de grado deflectado. Esto valida que la computadora Caronte V1 mantendra el control completo de la orientacion de la segunda etapa con sus 0.178 calibres de estabilidad pasiva.
+Estos datos indican que el sistema de control cuenta con 'autoridad compensada'. A pesar de que la mecanica restringe el movimiento de la aleta a velocidades supersonicas/transonicas para proteger los servos, la fisica del fluido compensa la perdida de angulo incrementando drasticamente la fuerza por unidad de grado deflectado. Falta comprobarlo en una simulacion de vuelo con perturbaciones.
 
 ===============================================================================
 5. CODIGO FUENTE COMPLETO (MATLAB SCRIPT)
