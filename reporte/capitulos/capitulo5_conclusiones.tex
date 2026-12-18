@@ -21,9 +21,13 @@ La integración del controlador PID discreto de tres canales en la computadora d
 vuelo Caronte V1, retroalimentado por el estimador EKF9 de nueve estados, se
 probó en una simulación de vuelo nominal. La inclinación máxima fue de 0.27° y el
 vehículo no superó Mach 0.736. El control estaba deshabilitado durante el quemado de
-la segunda etapa porque el PID aún no se había calibrado, por lo que la hipótesis central
-de la investigación queda pendiente de comprobarse mediante simulaciones con el control
-habilitado y con perturbaciones. El control activo canard se
+la segunda etapa porque el PID aún no se había calibrado. Después de la entrega se
+calibró el PID y se simularon 40 vuelos con perturbaciones: el control mantuvo la
+inclinación por debajo de 5° en 34 de ellos, con un peor caso de 7.9°; sin control lo
+lograron 2, con un peor caso de 44.6° (Sección~\ref{ssec:pid_calibrado}). Estos
+resultados son favorables, pero no confirman la hipótesis central: 6 vuelos superaron los
+5° y ninguno alcanzó el régimen transónico que plantea. Falta comprobarla en ese régimen,
+en hardware y en vuelo. El control activo canard se
 mantiene como la alternativa propuesta al sobredimensionamiento de las aletas
 traseras pasivas.
 
@@ -98,7 +102,8 @@ subsecuentes del proyecto:
 \begin{enumerate}[label=\arabic*)]
   \item \textbf{Sintonización experimental de ganancias PID:} Las ganancias
     implementadas en la configuración base ($K_p = 1.0$, $K_d = 0.1$ para
-    pitch/yaw) constituyen valores iniciales de primer disparo no optimizados.
+    pitch/yaw) constituyen valores iniciales de primer disparo no optimizados. Las
+    ganancias calibradas después solo se han probado en simulación.
     Se recomienda la sintonización experimental mediante un banco de pruebas
     horizontal con rieles de aluminio y celda de carga (\textit{rail-tester}),
     que permita la rotación libre del vehículo alrededor de un eje para validar

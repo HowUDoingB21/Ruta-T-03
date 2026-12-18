@@ -394,8 +394,39 @@ casi nula. Durante el quemado de la segunda etapa la desviación es menor a 0.01
 deflexión registrada de los canards es de 0°, porque el control estaba deshabilitado: el
 PID aún no se había calibrado. Esta corrida describe la trayectoria nominal, pero no
 permite evaluar la respuesta del PID en esa fase. Para comprobar la hipótesis
-planteada en la Sección~\ref{sec:hipotesis} se requiere calibrar el PID y
-repetir la simulación con el control habilitado y con viento u otras perturbaciones.
+planteada en la Sección~\ref{sec:hipotesis} se requieren simulaciones con el control
+habilitado y con perturbaciones, como las de la Sección~\ref{ssec:pid_calibrado}.
+
+\subsection{Simulaciones con el PID calibrado}
+\label{ssec:pid_calibrado}
+
+Después de la entrega del reporte se calibró el PID y se simularon 40 vuelos con viento
+de hasta 8 m/s, ráfagas, perturbaciones en la separación, aletas desalineadas y ruido en
+los sensores. Se usó un banco de simulación basado en los modelos de Trinity 6-DOF, al
+que se le agregó viento. El objetivo era mantener la inclinación por debajo de 5° al
+final del quemado de la segunda etapa.
+
+\begin{table}[H]
+\centering
+\caption{Inclinación al final del quemado de la segunda etapa en 40 vuelos simulados}
+\label{tab:pid_calibrado}
+\begin{tabular}{lcc}
+\hline
+\textbf{Configuración} & \textbf{Vuelos por debajo de 5°} & \textbf{Peor caso} \\
+\hline
+Sin control & 2 de 40 & 44.6° \\
+Con el PID calibrado & 34 de 40 & 7.9° \\
+\hline
+\end{tabular}
+\end{table}
+
+Las ganancias calibradas son $K_p = 14$, $K_i = 0$ y $K_d = 4$ en cabeceo y guiñada, y
+$K_p = 200$, $K_i = 200$ y $K_d = 30$ en alabeo. En los 6 vuelos que
+superaron los 5°, la inercia transversal real de la segunda etapa se fijó en
+1.5 kg$\cdot$m$^2$. En 3 de ellos el controlador usaba ese mismo valor y en los otros 3
+usaba el del firmware, 11.38 kg$\cdot$m$^2$, que parece alto para las dimensiones de la
+etapa y está por verificarse en CAD. Con una inercia real de 11.38 kg$\cdot$m$^2$, todos
+los vuelos quedaron por debajo de 5°.
 
 \subsection{Análisis de masa variable y CG móvil por efecto Steiner}
 \label{ssec:cg_movil}
@@ -514,8 +545,10 @@ Capítulo I:
 \textbf{Pregunta general:} En el vuelo nominal simulado con Trinity 6-DOF la inclinación
 máxima es de $0.27°$, muy por debajo del límite de $20°$ definido por la TRA. Sin embargo,
 el vuelo no supera Mach 0.736 y el control estaba deshabilitado durante el quemado de la segunda
-etapa. Los datos disponibles no bastan para confirmar que el sistema canard PID garantiza
-la estabilidad con un margen estático de 0.178 calibres ante perturbaciones.
+etapa. En simulaciones posteriores con perturbaciones, el PID calibrado mantuvo la
+inclinación por debajo de 5° en 34 de 40 vuelos, con un peor caso de 7.9°
+(Tabla~\ref{tab:pid_calibrado}). El resultado es favorable, pero proviene solo de
+simulación y no garantiza la estabilidad en un vuelo real.
 
 \textbf{Pregunta específica a:} El análisis de la curva de atenuación
 (Tabla~\ref{tab:atenuacion_canard}) demuestra que la deflexión máxima canard se
